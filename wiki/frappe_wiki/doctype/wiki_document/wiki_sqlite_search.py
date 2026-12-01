@@ -4,12 +4,13 @@ from typing import ClassVar
 import frappe
 from bs4 import BeautifulSoup
 from frappe.search.sqlite_search import SQLiteSearch, build_index
-from frappe.utils import create_batch
+from frappe.utils import create_batch, get_frappe_version
 
 from wiki.wiki.markdown import DEFAULT_TITLES, render_markdown
 
 # Frappe v15 inserts a new row on every index_doc and never drops the old one.
-INDEX_DOC_APPENDS = int(frappe.__version__.split(".", 1)[0]) < 16
+# @frappe-cloud: Dodock reports its own major (5.x) in frappe.__version__; get_frappe_version() maps it to 16.x.
+INDEX_DOC_APPENDS = int(get_frappe_version().split(".", 1)[0]) < 16
 
 
 class WikiSQLiteSearch(SQLiteSearch):
